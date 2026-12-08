@@ -1,0 +1,46 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+.container { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { text-align: center; }
+.card, .todo {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+}
+.form { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+input[type='text'], input:not([type]), textarea {
+  width: 100%; padding: 10px; font: inherit;
+  border: 1px solid #d1d5db; border-radius: 6px;
+}
+.btn {
+  padding: 8px 14px; border: 1px solid #d1d5db; border-radius: 6px;
+  background: #fff; cursor: pointer; font: inherit;
+}
+.btn:hover:not(:disabled) { background: #f3f4f6; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+.btn.primary:hover:not(:disabled) { background: #1d4ed8; }
+.btn.danger { color: #dc2626; border-color: #fca5a5; }
+.error { background: #fee2e2; color: #991b1b; padding: 10px 14px; border-radius: 6px; margin-top: 12px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin: 20px 0 10px; }
+.filters { display: flex; gap: 6px; }
+.list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.todo { display: flex; align-items: flex-start; gap: 12px; padding: 14px; }
+.todo.editing { flex-direction: column; align-items: stretch; }
+.todo .content { flex: 1; min-width: 0; }
+.todo h3 { margin: 0 0 4px; word-break: break-word; }
+.todo p { margin: 0 0 6px; color: #4b5563; white-space: pre-wrap; word-break: break-word; }
+.todo small { color: #9ca3af; }
+.todo.done h3 { text-decoration: line-through; color: #9ca3af; }
+.todo input[type='checkbox'] { width: 20px; height: 20px; margin-top: 4px; cursor: pointer; }
+.actions { display: flex; gap: 6px; }
+.muted { text-align: center; color: #6b7280; }
+@media (max-width: 480px) {
+  .todo { flex-wrap: wrap; }
+  .actions { width: 100%; justify-content: flex-end; }
+}
